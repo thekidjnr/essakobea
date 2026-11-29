@@ -9,6 +9,7 @@ import { todayInAccra } from "@/lib/booking-time";
 // this browser. Dated, so it stops showing by itself after the season.
 const LAST_DAY = "2026-12-31";
 const SEEN_KEY = "essakobea:christmas-2026-seen";
+const BACKGROUND = "/images/christmas-background.webp";
 
 export default function ChristmasGreeting() {
   const pathname = usePathname();
@@ -20,9 +21,22 @@ export default function ChristmasGreeting() {
     try {
       if (localStorage.getItem(SEEN_KEY)) return;
     } catch {}
-    // A short pause so the page appears first
-    const t = setTimeout(() => setOpen(true), 700);
-    return () => clearTimeout(t);
+    // Open only once the garland has downloaded, so it never pops in late.
+    // Give up waiting after a few seconds and open on plain white.
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      setOpen(true);
+    };
+    const img = new Image();
+    img.onload = img.onerror = () => setTimeout(show, 300);
+    img.src = BACKGROUND;
+    const fallback = setTimeout(show, 4000);
+    return () => {
+      done = true;
+      clearTimeout(fallback);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -58,7 +72,7 @@ export default function ChristmasGreeting() {
           garland at the top and the one along the bottom */}
       <div
         className="relative aspect-square bg-white bg-cover bg-center flex flex-col items-center justify-start text-center px-[11%] pt-[30%] pb-[13%]"
-        style={{ backgroundImage: "url(/images/christmas-background.jpg)" }}
+        style={{ backgroundImage: `url(${BACKGROUND})` }}
       >
         <button
           type="button"
