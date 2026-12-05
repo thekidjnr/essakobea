@@ -100,8 +100,8 @@ const DEFAULT_RULES: ServiceRules = {
   unitStepLabel: 'Customization',
   unitStepTitle: { lead: 'Unit', italic: 'customization.' },
   unitStepIntro: 'How would you like your unit prepared?',
-  photoLabel: 'Unit photo',
-  photoHelp: 'Add at least one photo of your unit so your stylist can prepare in advance.',
+  photoLabel: 'Unit or style inspo photo',
+  photoHelp: 'Add at least one photo of your unit or the style you want, so your stylist can prepare in advance.',
   balanceDue: 'when the service is done',
 }
 
@@ -118,7 +118,7 @@ const PONYTAILS: Partial<ServiceRules> = {
   askBundles: true,
   unitStepLabel: 'Extensions',
   unitStepTitle: { lead: 'About your', italic: 'extensions.' },
-  unitStepIntro: 'A quick photo and bundle count so your stylist can prepare.',
+  unitStepIntro: '',
   photoLabel: 'Extensions photo',
   photoHelp: 'Add at least one photo of your extensions so your stylist can see what you are bringing.',
   prepNote: PONYTAIL_PREP_NOTE,

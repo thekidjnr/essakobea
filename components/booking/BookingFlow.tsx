@@ -867,24 +867,24 @@ export default function BookingFlow() {
   // Actual step indices stay fixed (0 Service, 1 Hair, 2 Customization,
   // 3 Stylist, 4 Schedule, 5 Details, 6 Review) — stylist is chosen before
   // schedule so slot availability can be filtered to that stylist.
-  const stepLabels = showUnitStep
-    ? [
-        "Service",
-        "Hair",
-        rules.unitStepLabel,
-        "Stylist",
-        "Schedule",
-        "Details",
-        "Review",
-      ]
-    : ["Service", "Hair", "Stylist", "Schedule", "Details", "Review"];
+  // With a single stylist taking bookings there is nothing to choose, so the
+  // Stylist step (3) is skipped and that stylist is picked automatically.
+  const skipStylistStep = stylists.length === 1;
+  const stepDefs: { step: number; label: string }[] = [
+    { step: 0, label: "Service" },
+    { step: 1, label: "Hair" },
+    ...(showUnitStep ? [{ step: 2, label: rules.unitStepLabel }] : []),
+    ...(skipStylistStep ? [] : [{ step: 3, label: "Stylist" }]),
+    { step: 4, label: "Schedule" },
+    { step: 5, label: "Details" },
+    { step: 6, label: "Review" },
+  ];
+  const stepLabels = stepDefs.map((d) => d.label);
   const totalSteps = stepLabels.length;
-  // Map actual step index → bar index (customization step = index 2 only exists when showUnitStep)
-  const barIndex = step <= 1 ? step : showUnitStep ? step : step - 1;
-  const stepNum = step <= 2 || showUnitStep ? step + 1 : step;
+  const barIndex = Math.max(0, stepDefs.findIndex((d) => d.step === step));
+  const stepNum = barIndex + 1;
   // Map bar index → actual step (for click handlers)
-  const barToStep = (i: number) =>
-    showUnitStep ? i : i <= 1 ? i : i + 1;
+  const barToStep = (i: number) => stepDefs[i].step;
 
   // ── Restore a saved draft after a refresh. Coming back from an unfinished
   // payment (?resume=1) lands on Review so the client can pay again in one tap.
@@ -905,6 +905,24 @@ export default function BookingFlow() {
     setDraftChecked(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // ── One stylist only: select them, and leave the skipped Stylist step if a
+  // saved draft or an Edit link landed there.
+  useEffect(() => {
+    if (!skipStylistStep) return;
+    const only = stylists[0];
+    setBooking((b) =>
+      b.stylistId === only.id
+        ? b
+        : {
+            ...b,
+            stylistId: only.id,
+            stylistName: only.name,
+            stylistFeeAdj: only.fee_adjustment,
+          },
+    );
+    setStep((s) => (s === 3 ? 4 : s));
+  }, [skipStylistStep, stylists]);
 
   // ── Autosave (only once the saved draft has been read, so it isn't overwritten)
   useEffect(() => {
@@ -1065,14 +1083,11 @@ export default function BookingFlow() {
   };
   const next = () => {
     if (returnToReview) goTo(firstIncompleteFrom(step + 1));
-    // Skip the unit step (2) when hair = "none"
-    else if (step === 1 && !showUnitStep) goTo(3);
-    else goTo(step + 1);
+    // Skip the unit step (2) when hair = "none", and the stylist step (3) when there's one stylist
+    else goTo(stepDefs[Math.min(barIndex + 1, stepDefs.length - 1)].step);
   };
   const back = () => {
-    // Skip back over the unit step (2) when hair = "none"
-    if (step === 3 && !showUnitStep) goTo(1);
-    else goTo(step - 1);
+    goTo(stepDefs[Math.max(barIndex - 1, 0)].step);
   };
 
   // ── Validation
@@ -1107,8 +1122,8 @@ export default function BookingFlow() {
   const canNext = () => stepDone(step);
   // The first step from `from` that still needs input, or 6 (Review)
   function firstIncompleteFrom(from: number) {
-    for (let s = from; s <= 5; s++) {
-      if (s === 2 && !showUnitStep) continue;
+    for (const { step: s } of stepDefs) {
+      if (s < from || s > 5) continue;
       if (!stepDone(s)) return s;
     }
     return 6;
@@ -1569,13 +1584,17 @@ export default function BookingFlow() {
             <p className="font-sans text-[11px] tracking-widest2 uppercase text-ink/75 mb-4">
               Step 3 of {totalSteps}
             </p>
-            <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-3">
+            <h2
+              className={`font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none ${rules.unitStepIntro ? "mb-3" : "mb-10"}`}
+            >
               {rules.unitStepTitle.lead}{" "}
               <span className="italic">{rules.unitStepTitle.italic}</span>
             </h2>
-            <p className="font-sans text-[15px] text-ink/75 mb-10 max-w-md leading-relaxed">
-              {rules.unitStepIntro}
-            </p>
+            {rules.unitStepIntro && (
+              <p className="font-sans text-[15px] text-ink/75 mb-10 max-w-md leading-relaxed">
+                {rules.unitStepIntro}
+              </p>
+            )}
 
             {rules.customization && (
             <>
@@ -2331,11 +2350,13 @@ export default function BookingFlow() {
                 </ReviewRow>
               )}
 
-              <ReviewRow label="Stylist" onEdit={() => goTo(3)}>
-                <p className="font-sans text-[16px] font-medium text-ink">
-                  {booking.stylistId ? displayName(booking.stylistName) : "Any Available"}
-                </p>
-              </ReviewRow>
+              {!skipStylistStep && (
+                <ReviewRow label="Stylist" onEdit={() => goTo(3)}>
+                  <p className="font-sans text-[16px] font-medium text-ink">
+                    {booking.stylistId ? displayName(booking.stylistName) : "Any Available"}
+                  </p>
+                </ReviewRow>
+              )}
 
               <ReviewRow label="Schedule" onEdit={() => goTo(4)}>
                 <div className="flex items-center gap-2 flex-wrap">
