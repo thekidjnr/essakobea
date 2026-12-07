@@ -5,7 +5,7 @@ import HeroVideo from "./HeroVideo";
 
 export default function Hero() {
   return (
-    <section className="theme-ink relative w-full h-screen min-h-[700px] overflow-hidden">
+    <section data-nav-hero className="theme-ink relative w-full h-screen min-h-[700px] overflow-hidden">
       {/* Background: poster image (LCP + reduced-motion fallback) with video on top */}
       <div className="absolute inset-0">
         {/* Mobile: native portrait framing */}

@@ -14,7 +14,7 @@ const LINKS = [
 
 // Pages on the charcoal gray theme (.theme-gray), which need the light logo and
 // a gray bar. Shop, bag and checkout stay on the default white.
-const GRAY_PATHS = ["/services", "/works", "/about", "/book", "/manage"];
+const GRAY_PATHS = ["/services", "/works", "/about", "/book", "/manage", "/reschedule"];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,12 +25,22 @@ export default function Nav() {
   const onGray = isHome || GRAY_PATHS.some((p) => pathname.startsWith(p));
   const isActive = (href: string) => pathname.startsWith(href);
 
+  // On a page with a full-height hero (home), stay transparent until the hero
+  // has scrolled out from under the bar. Elsewhere, switch after 60px.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => {
+      const hero = document.querySelector<HTMLElement>("[data-nav-hero]");
+      const threshold = hero ? hero.offsetTop + hero.offsetHeight - 72 : 60;
+      setScrolled(window.scrollY > threshold);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   // Lock the page behind the open menu and let Escape close it
   useEffect(() => {

@@ -8,7 +8,7 @@ export const CLIENT_RESCHEDULE_LIMIT = 1
 
 // Client-facing wording of the rule below. Keep the two in step.
 export function reschedulePolicyText() {
-  return `You can move your appointment once, online, up to ${RESCHEDULE_NOTICE_HOURS} hours before it starts. After that, message us on WhatsApp.`
+  return `You can reschedule your booking once, up to ${RESCHEDULE_NOTICE_HOURS} hours before your appointment. For any further changes, please contact us on WhatsApp.`
 }
 
 interface ReschedulableBooking {
@@ -21,15 +21,15 @@ interface ReschedulableBooking {
 
 /** Why the client can't move this booking themselves, or null when they can */
 export function clientRescheduleBlock(b: ReschedulableBooking, now = Date.now()): string | null {
-  if (b.status === 'cancelled') return 'This appointment has been cancelled.'
-  if (b.status === 'completed') return 'This appointment has already taken place.'
-  if (b.status !== 'confirmed') return 'This booking isn\'t confirmed yet, so it can\'t be moved.'
-  if (b.is_emergency) return 'Emergency bookings can\'t be moved online. Message us on WhatsApp and we\'ll help.'
+  if (b.status === 'cancelled') return 'This booking has been cancelled.'
+  if (b.status === 'completed') return 'This appointment has already passed.'
+  if (b.status !== 'confirmed') return 'Your booking hasn\'t been confirmed yet, so you can\'t reschedule it.'
+  if (b.is_emergency) return 'This booking can\'t be rescheduled online. Please contact us on WhatsApp for help.'
   if ((b.reschedule_count ?? 0) >= CLIENT_RESCHEDULE_LIMIT) {
-    return 'You\'ve already moved this appointment once. Message us on WhatsApp if you need to change it again.'
+    return 'You\'ve already rescheduled this booking once. Need to make another change? Contact us on WhatsApp.'
   }
   if (hoursUntilAppointment(b.booking_date, b.time_slot, now) < RESCHEDULE_NOTICE_HOURS) {
-    return `Your appointment is less than ${RESCHEDULE_NOTICE_HOURS} hours away, so it can't be moved online. Message us on WhatsApp.`
+    return `Your appointment is less than ${RESCHEDULE_NOTICE_HOURS} hours away, so you can no longer reschedule it online. Please contact us on WhatsApp for help.`
   }
   return null
 }
