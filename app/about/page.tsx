@@ -55,7 +55,7 @@ export default function AboutPage() {
           <h1 className="font-serif text-[clamp(3.5rem,9vw,10rem)] leading-[0.85] font-light text-ink">
             Beauty is
             <br />
-            our <span className="italic">language.</span>
+            our <span>language.</span>
           </h1>
         </Reveal>
 
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 your appointment and walk through our doors, every detail is
                 designed to make the Essakobea experience feel effortless.
               </p>
-              <p className="font-serif text-[1.25rem] md:text-[1.4rem] italic font-light text-ink leading-snug">
+              <p className="font-serif text-[1.25rem] md:text-[1.4rem] font-light text-ink leading-snug">
                 Because great hair deserves an experience to match.
               </p>
             </div>
@@ -172,7 +172,7 @@ export default function AboutPage() {
                 What We Stand For
               </p>
               <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none font-light text-ink">
-                Our <span className="italic">Values</span>
+                Our <span>Values</span>
               </h2>
             </div>
           </Reveal>
@@ -209,7 +209,7 @@ export default function AboutPage() {
             <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-[0.9] font-light text-paper mb-8">
               One place.
               <br />
-              <span className="italic">Everything.</span>
+              <span>Everything.</span>
             </h2>
             <p className="font-sans text-[14px] text-paper/70 font-light leading-relaxed mb-6 max-w-sm">
               Essakobea is not just a salon. It&apos;s a complete beauty system:
@@ -279,7 +279,7 @@ export default function AboutPage() {
             <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none font-light text-ink mb-8">
               Come see
               <br />
-              <span className="italic">us.</span>
+              <span>us.</span>
             </h2>
 
             <div className="flex flex-col gap-6">

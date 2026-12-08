@@ -491,7 +491,7 @@ function TermsModal({
             Booking Policy
           </p>
           <h2 id="terms-title" className="font-serif text-[1.75rem] font-light text-ink leading-snug mb-6">
-            Before you <span className="italic">confirm.</span>
+            Before you <span>confirm.</span>
           </h2>
           <div className="flex flex-col gap-5 mb-8">
             {[
@@ -746,6 +746,10 @@ export default function BookingFlow() {
   const headStylist = stylists.find(isHeadStylist);
   const chosenStylist = stylists.find((s) => s.id === booking.stylistId);
   const walkInDates = isHeadStylist(chosenStylist) ? [] : WALK_IN_DATES;
+  // While the walk-in month is on, the Head Stylist is the only one clients can
+  // pick: the others stay listed but open the walk-in notice, and "Any
+  // Available" is hidden so nobody expects the regular price for her.
+  const walkInSeason = todayInAccra().startsWith(WALK_IN_MONTH) && !!headStylist;
 
   // A day off can stay open for one stylist; "Any Available" never gets it
   const blockedDates = blockedRows
@@ -923,6 +927,23 @@ export default function BookingFlow() {
     );
     setStep((s) => (s === 3 ? 4 : s));
   }, [skipStylistStep, stylists]);
+
+  // ── Walk-in month: start with the Head Stylist chosen, so her fee is clear
+  useEffect(() => {
+    if (!walkInSeason || !headStylist || !draftChecked) return;
+    setBooking((b) =>
+      b.stylistId === headStylist.id
+        ? b
+        : {
+            ...b,
+            stylistId: headStylist.id,
+            stylistName: headStylist.name,
+            stylistFeeAdj: headStylist.fee_adjustment,
+            date: null,
+            time: "",
+          },
+    );
+  }, [walkInSeason, headStylist, draftChecked]);
 
   // ── Autosave (only once the saved draft has been read, so it isn't overwritten)
   useEffect(() => {
@@ -1107,7 +1128,7 @@ export default function BookingFlow() {
         !photoUploading &&
         !inspoUploading
       );
-    if (s === 3) return true;
+    if (s === 3) return !walkInSeason || isHeadStylist(chosenStylist);
     if (s === 4) return !!booking.date && !!booking.time;
     if (s === 5)
       return (
@@ -1281,7 +1302,7 @@ export default function BookingFlow() {
             {loadingServices ? (
               <>
                 <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
-                  Choose your <span className="italic">service.</span>
+                  Choose your <span>service.</span>
                 </h2>
                 <div className="flex flex-col gap-2.5 animate-pulse">
                   {Array.from({ length: 4 }).map((_, i) => (
@@ -1301,7 +1322,7 @@ export default function BookingFlow() {
               <>
                 <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
                   {displayName(preselectedService.name)}
-                  <span className="italic">.</span>
+                  <span>.</span>
                 </h2>
 
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6">
@@ -1360,7 +1381,7 @@ export default function BookingFlow() {
             ) : (
               <>
                 <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
-                  Choose your <span className="italic">service.</span>
+                  Choose your <span>service.</span>
                 </h2>
                 <div className="flex flex-col gap-3">
                   {visibleServices.map((svc) => {
@@ -1489,7 +1510,7 @@ export default function BookingFlow() {
             </p>
             <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-3">
               {rules.hairTitle.lead}{" "}
-              <span className="italic">{rules.hairTitle.italic}</span>
+              <span>{rules.hairTitle.italic}</span>
             </h2>
             <p className="font-sans text-[15px] text-ink/75 mb-10 max-w-md leading-relaxed">
               {rules.hairQuestion}
@@ -1588,7 +1609,7 @@ export default function BookingFlow() {
               className={`font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none ${rules.unitStepIntro ? "mb-3" : "mb-10"}`}
             >
               {rules.unitStepTitle.lead}{" "}
-              <span className="italic">{rules.unitStepTitle.italic}</span>
+              <span>{rules.unitStepTitle.italic}</span>
             </h2>
             {rules.unitStepIntro && (
               <p className="font-sans text-[15px] text-ink/75 mb-10 max-w-md leading-relaxed">
@@ -1789,7 +1810,7 @@ export default function BookingFlow() {
             <h2
               className={`font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none ${rules.scheduleNote ? "mb-3" : "mb-10"}`}
             >
-              Pick a <span className="italic">date & time.</span>
+              Pick a <span>date & time.</span>
             </h2>
             {rules.scheduleNote && (
               <p className="font-sans text-[15px] text-ink/75 mb-10 max-w-md leading-relaxed">
@@ -1956,11 +1977,12 @@ export default function BookingFlow() {
               Step {stepNum} of {totalSteps}
             </p>
             <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
-              Choose your <span className="italic">stylist.</span>
+              Choose your <span>stylist.</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
               {/* Any Available */}
+              {!walkInSeason && (
               <button
                 onClick={() =>
                   setBooking((b) => ({
@@ -2007,12 +2029,18 @@ export default function BookingFlow() {
                 </p>
                 </div>
               </button>
+              )}
 
-              {stylists.map((s) => (
+              {(walkInSeason
+                ? [...stylists].sort((a, b) => Number(isHeadStylist(b)) - Number(isHeadStylist(a)))
+                : stylists
+              ).map((s) => (
                 <button
                   key={s.id}
                   onClick={() =>
-                    setBooking((b) => ({
+                    walkInSeason && !isHeadStylist(s)
+                      ? setShowWalkIn(true)
+                      : setBooking((b) => ({
                       ...b,
                       stylistId: s.id,
                       stylistName: s.name,
@@ -2060,7 +2088,11 @@ export default function BookingFlow() {
                   >
                     {s.title}
                   </p>
-                  {s.fee_adjustment !== 0 && (
+                  {walkInSeason && !isHeadStylist(s) ? (
+                    <p className="sm:mt-auto pt-2 sm:pt-5 font-sans text-[14px] text-ink/60">
+                      Walk-in only
+                    </p>
+                  ) : s.fee_adjustment !== 0 && (
                     <p
                       className={`sm:mt-auto pt-2 sm:pt-5 font-sans text-[14px] font-medium tabular-nums ${booking.stylistId === s.id ? "text-paper" : "text-ink"}`}
                     >
@@ -2120,7 +2152,7 @@ export default function BookingFlow() {
               Step {stepNum} of {totalSteps}
             </p>
             <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
-              Your <span className="italic">details.</span>
+              Your <span>details.</span>
             </h2>
 
             <div className="max-w-[560px] flex flex-col gap-7">
@@ -2300,7 +2332,7 @@ export default function BookingFlow() {
               Step {stepNum} of {totalSteps}
             </p>
             <h2 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-10">
-              Review & <span className="italic">confirm.</span>
+              Review & <span>confirm.</span>
             </h2>
 
             <div className="max-w-[620px] divide-y divide-ink/[0.1] border-t border-ink/[0.1]">
@@ -2398,7 +2430,7 @@ export default function BookingFlow() {
                   </p>
                 )}
                 {booking.notes && (
-                  <p className="font-sans text-[14px] text-ink/75 italic mt-1">
+                  <p className="font-sans text-[14px] text-ink/75 mt-1">
                     "{booking.notes}"
                   </p>
                 )}

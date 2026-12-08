@@ -12,9 +12,9 @@ const SLOT_HOLD_MS = 30 * 60 * 1000
 
 // GET /api/availability?date=YYYY-MM-DD&stylistId=&serviceId=&optionId=&emergency=1
 //
-// A booking keeps its stylist busy for the option's full duration, so a start
-// time is only offered when the chosen stylist is free for the whole
-// appointment. With no stylistId ("Any Available"), a time is offered while
+// A stylist can work on several clients at once, up to their daily limit, but
+// takes one new client per start time. A time is offered while the salon has
+// a free seat for the whole appointment. With no stylistId ("Any Available"), a time is offered while
 // at least one stylist is. Outside emergency bookings, the appointment must
 // also finish by closing time.
 export async function GET(req: Request) {

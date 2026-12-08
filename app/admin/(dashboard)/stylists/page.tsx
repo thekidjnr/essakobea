@@ -180,7 +180,7 @@ export default function AdminStylistsPage() {
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="font-serif italic font-light text-[64px] md:text-[80px] text-paper/35 leading-none">
+                      <span className="font-serif font-light text-[64px] md:text-[80px] text-paper/35 leading-none">
                         {s.name.charAt(0)}
                       </span>
                     </div>

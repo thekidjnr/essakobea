@@ -98,7 +98,7 @@ function BookingSuccess() {
           Booking Confirmed
         </p>
         <h1 className="font-serif text-[clamp(2.5rem,6vw,5rem)] font-light text-ink leading-none mb-6">
-          You&apos;re all set,<br /><span className="italic">{clientName}.</span>
+          You&apos;re all set,<br /><span>{clientName}.</span>
         </h1>
         <p className="font-sans text-[14px] text-ink/65 font-light leading-relaxed mb-12 max-w-sm mx-auto">
           Payment received. Your appointment is confirmed, and we&apos;ll message you on WhatsApp ahead of your visit.

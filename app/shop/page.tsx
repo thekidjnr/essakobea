@@ -37,7 +37,7 @@ export default async function ShopPage() {
             </p>
             <h1 className="font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.88] font-light text-ink mb-8">
               Wear it<br />
-              <span className="italic">well.</span>
+              <span>well.</span>
             </h1>
             <p className="font-sans text-[14px] text-ink/65 font-light max-w-xs leading-relaxed mb-10">
               Premium wigs and hair accessories, every piece selected for quality, craftsmanship, and beauty.

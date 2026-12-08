@@ -8,7 +8,7 @@ export default function HowItWorks() {
         <Reveal className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <h3 className="font-serif text-[clamp(2rem,4vw,3.5rem)] font-light text-ink leading-tight max-w-xl">
             Ready to experience{" "}
-            <span className="italic">Essakobea?</span>
+            <span>Essakobea?</span>
           </h3>
           <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
             <Link

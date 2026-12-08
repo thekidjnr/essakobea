@@ -54,7 +54,7 @@ function LoginForm() {
       <div className="flex items-start md:items-center justify-center px-6 pt-10 pb-16 md:py-16">
         <div className="w-full max-w-sm fade-up">
           <h1 className="font-serif text-[44px] font-light text-ink leading-none mb-10">
-            Welcome <span className="italic">back</span>
+            Welcome <span>back</span>
           </h1>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">

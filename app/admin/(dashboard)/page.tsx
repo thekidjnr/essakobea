@@ -85,7 +85,7 @@ export default function AdminDashboard() {
         <div>
           <p className="font-sans text-[13px] text-paper/60">{dateLine}</p>
           <h1 className="mt-2 font-serif text-[40px] md:text-[52px] font-light leading-none tracking-[-0.01em]">
-            {greeting()}<span className="italic">.</span>
+            {greeting()}<span>.</span>
           </h1>
         </div>
         <div className="flex">
@@ -179,7 +179,7 @@ export default function AdminDashboard() {
                 {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-14" />)}
               </div>
             ) : today.length === 0 ? (
-              <p className="py-10 text-center font-serif italic text-[20px] text-muted">Nothing booked today</p>
+              <p className="py-10 text-center font-serif text-[20px] text-muted">Nothing booked today</p>
             ) : (
               <ul className="divide-y divide-line">
                 {today.map((b) => {

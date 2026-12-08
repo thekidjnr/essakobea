@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 // Finds a booking from its reference and phone number, then opens its manage
@@ -12,9 +12,15 @@ const fieldLabel = "block font-sans text-[11px] tracking-widest2 uppercase text-
 const input =
   "w-full bg-transparent border border-ink/20 focus:border-ink outline-none px-4 py-3.5 font-sans text-[15px] text-ink placeholder:text-ink/35 transition-colors";
 
-export default function FindBooking() {
+export default function FindBooking({ initialRef = "" }: { initialRef?: string }) {
   const router = useRouter();
-  const [ref, setRef] = useState("");
+  const [ref, setRef] = useState(initialRef);
+  const phoneInput = useRef<HTMLInputElement>(null);
+
+  // Opened from the SMS link with the reference filled in: go straight to phone.
+  useEffect(() => {
+    if (initialRef) phoneInput.current?.focus();
+  }, [initialRef]);
   const [phone, setPhone] = useState("");
   const [refError, setRefError] = useState("");
   const [phoneError, setPhoneError] = useState("");
@@ -57,7 +63,7 @@ export default function FindBooking() {
           Manage your booking
         </p>
         <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-4">
-          Need to change your <span className="italic">appointment?</span>
+          Need to change your <span>appointment?</span>
         </h1>
         <p className="font-sans text-[15px] text-ink/75 leading-relaxed mb-10 max-w-md">
           Enter your booking reference and the phone number you used when making the booking.
@@ -85,6 +91,7 @@ export default function FindBooking() {
               <label htmlFor="phone" className={fieldLabel}>Phone Number</label>
               <input
                 id="phone"
+                ref={phoneInput}
                 type="tel"
                 inputMode="tel"
                 value={phone}

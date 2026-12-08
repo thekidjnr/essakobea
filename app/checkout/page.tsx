@@ -91,7 +91,7 @@ export default function CheckoutPage() {
           <div className="mb-10">
             <p className="font-sans text-[10px] tracking-widest2 uppercase text-ink/40 mb-2">Checkout</p>
             <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-light text-ink leading-none">
-              Complete your <span className="italic">order.</span>
+              Complete your <span>order.</span>
             </h1>
           </div>
 

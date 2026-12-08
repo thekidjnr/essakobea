@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { todayInAccra } from "@/lib/booking-time";
 
-// A Christmas thank-you that opens over the public site, once per visitor.
-// Closing it (button, X, Escape or a click outside) remembers the choice in
-// this browser. Dated, so it stops showing by itself after the season.
+// A Christmas thank-you that opens over the public site each time someone
+// opens it. Closing it (button, X, Escape or a click outside) keeps it closed
+// for the rest of that visit (sessionStorage), not on every page. Dated, so it stops showing by itself after the season.
 const LAST_DAY = "2026-12-31";
 const SEEN_KEY = "essakobea:christmas-2026-seen";
 const BACKGROUND = "/images/christmas-background.webp";
@@ -19,7 +19,7 @@ export default function ChristmasGreeting() {
   useEffect(() => {
     if (pathname.startsWith("/admin") || todayInAccra() > LAST_DAY) return;
     try {
-      if (localStorage.getItem(SEEN_KEY)) return;
+      if (sessionStorage.getItem(SEEN_KEY)) return;
     } catch {}
     // Open only once the garland has downloaded, so it never pops in late.
     // Give up waiting after a few seconds and open on plain white.
@@ -52,7 +52,7 @@ export default function ChristmasGreeting() {
 
   const close = () => {
     try {
-      localStorage.setItem(SEEN_KEY, "1");
+      sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
     ref.current?.close();
     setOpen(false);
@@ -92,7 +92,7 @@ export default function ChristmasGreeting() {
           id="christmas-title"
           className="font-serif font-light text-[2.1rem] sm:text-[3rem] leading-[0.95] mt-2 sm:mt-4"
         >
-          Merry <span className="italic">Christmas</span>
+          Merry <span>Christmas</span>
         </h2>
         <p className="font-sans text-[12.5px] sm:text-[14px] text-ink/75 leading-snug sm:leading-relaxed mt-3 sm:mt-5">
           Thank you for trusting us with your hair this year. Wishing you a

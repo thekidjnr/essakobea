@@ -32,7 +32,7 @@ export function PageHeader({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-2.5 font-serif italic text-[17px] md:text-[19px] text-muted">{subtitle}</p>
+          <p className="mt-2.5 font-serif text-[17px] md:text-[19px] text-muted">{subtitle}</p>
         )}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -56,7 +56,7 @@ export function SectionTitle({
       <h2 className="font-serif text-[24px] md:text-[26px] font-normal text-ink leading-tight">
         {children}
         {children && italic ? " " : null}
-        {italic && <span className="italic">{italic}</span>}
+        {italic && <span>{italic}</span>}
       </h2>
       {action}
     </div>
@@ -317,7 +317,7 @@ export function ErrorNote({ children, className = "" }: { children: React.ReactN
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="py-16 text-center">
-      <p className="font-serif italic text-[22px] text-graphite">{title}</p>
+      <p className="font-serif text-[22px] text-graphite">{title}</p>
       {children && <div className="mt-3 font-sans text-[13px] text-muted">{children}</div>}
     </div>
   );

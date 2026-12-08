@@ -76,7 +76,7 @@ function when(b: SmsBooking): string {
 }
 
 // Kept to one SMS credit (160 GSM characters). The reference and link let the
-// client find the booking at /reschedule. Full details are in the email.
+// client find the booking at /reschedule/<ref>, which fills in the ref. Full details are in the email.
 const SMS_LIMIT = 160
 
 export function bookingRef(bookingId: string): string {
@@ -85,10 +85,10 @@ export function bookingRef(bookingId: string): string {
 
 export function bookingConfirmedSms(b: SmsBooking & { id: string }): string {
   const head = `Hi ${firstName(b.client_name)}, your Essakobea booking is confirmed for ${when(b)}.\nRef: ${bookingRef(b.id)}\n`
-  const full = `${head}Need to change your booking? Visit essakobea.com/reschedule`
+  const full = `${head}Need to change your booking? Visit essakobea.com/reschedule/${bookingRef(b.id)}`
   if (toGsmFriendly(full).length <= SMS_LIMIT) return full
   // A long name: use the shorter link line
-  return `${head}Change it at essakobea.com/reschedule`
+  return `${head}Change it at essakobea.com/reschedule/${bookingRef(b.id)}`
 }
 
 export function bookingAdminSms(b: SmsBooking & { amount?: number | null; stylist_name?: string | null }): string {

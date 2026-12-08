@@ -68,21 +68,24 @@ function span(b: ActiveBooking, fallbackMinutes: number): [number, number] | nul
   return [start, start + length]
 }
 
-function overlaps(b: ActiveBooking, start: number, end: number, fallbackMinutes: number): boolean {
-  const s = span(b, fallbackMinutes)
-  return !!s && s[0] < end && start < s[1]
-}
-
-/** Does this stylist have any booking that overlaps [start, start + duration)? */
+/**
+ * Does this stylist already have a client starting at this time?
+ *
+ * Stylists work on several clients at once (with assistants), so a booking
+ * does not block their whole appointment length. What limits them is their
+ * daily_capacity, the salon's seats per slot (peakOccupancy), and one client
+ * per start time, which the database also enforces
+ * (bookings_active_stylist_slot_unique).
+ */
 export function stylistBusy(
   bookings: ActiveBooking[],
   stylistId: string,
   start: number,
-  duration: number,
-  fallbackMinutes: number,
+  _duration: number,
+  _fallbackMinutes: number,
 ): boolean {
   return bookings.some(
-    (b) => b.stylist_id === stylistId && overlaps(b, start, start + duration, fallbackMinutes),
+    (b) => b.stylist_id === stylistId && slotToMinutes(b.time_slot) === start,
   )
 }
 

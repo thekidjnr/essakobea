@@ -156,7 +156,7 @@ export default function Nav() {
               href={href}
               onClick={() => setMenuOpen(false)}
               aria-current={isActive(href) ? "page" : undefined}
-              className={`font-serif text-4xl font-light italic hover:opacity-50 transition-opacity ${
+              className={`font-serif text-4xl font-light hover:opacity-50 transition-opacity ${
                 isActive(href) ? "text-paper" : "text-paper/70"
               }`}
             >

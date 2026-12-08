@@ -35,7 +35,7 @@ export default function WalkInDialog({
         December
       </p>
       <h2 id="walk-in-title" className="font-serif text-[1.75rem] font-light leading-snug mb-5">
-        Walk-in <span className="italic">only.</span>
+        Walk-in <span>only.</span>
       </h2>
       <p className="font-sans text-[15px] text-ink/80 leading-relaxed mb-3">
         December services are walk-in only and bookings are not being accepted.

@@ -13,8 +13,8 @@ export default function Statement() {
           </p>
           <blockquote className="font-serif text-[clamp(2rem,4vw,3.75rem)] leading-[1.1] text-paper font-light">
             &ldquo;Beauty is not an
-            <span className="italic"> accessory</span>, it is an{" "}
-            <span className="italic">identity.</span>&rdquo;
+            <span> accessory</span>, it is an{" "}
+            <span>identity.</span>&rdquo;
           </blockquote>
           <p className="font-sans text-[14px] text-paper/60 font-light mt-10 max-w-sm leading-relaxed">
             We built Essakobea for women who know exactly who they are. Premium

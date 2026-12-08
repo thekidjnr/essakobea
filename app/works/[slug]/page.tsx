@@ -78,7 +78,7 @@ export default async function WorksPage({ params }: { params: Promise<{ slug: st
             {service.number} · Our Work
           </p>
           <h1 className="font-serif text-[clamp(3rem,7vw,7rem)] font-light text-ink leading-none">
-            {service.name}<span className="italic">.</span>
+            {service.name}<span>.</span>
           </h1>
           {service.description && (
             <p className="font-sans text-[14px] text-ink/60 font-light mt-4 max-w-sm leading-relaxed">
@@ -107,7 +107,7 @@ export default async function WorksPage({ params }: { params: Promise<{ slug: st
           <div>
             <p className="font-sans text-[10px] tracking-widest2 uppercase text-ink/55 mb-2">Ready?</p>
             <h2 className="font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-light text-ink leading-none">
-              Book your <span className="italic">{service.name}</span>
+              Book your <span>{service.name}</span>
             </h2>
           </div>
           <Link

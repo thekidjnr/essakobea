@@ -37,7 +37,7 @@ export default function ServiceCard({
             <span className="absolute top-5 left-5 font-sans text-[10px] tracking-widest text-ink/50 bg-ink/[0.06] px-2.5 py-1">
               {number}
             </span>
-            <span className="absolute inset-0 flex items-center justify-center px-6 font-serif italic text-[clamp(1.25rem,2vw,1.75rem)] text-ink/30 text-center leading-tight">
+            <span className="absolute inset-0 flex items-center justify-center px-6 font-serif text-[clamp(1.25rem,2vw,1.75rem)] text-ink/30 text-center leading-tight">
               {name.toLowerCase()}
             </span>
           </button>
@@ -59,7 +59,7 @@ export default function ServiceCard({
 
       <div className="pt-5 pb-2">
         <Link href={`/services#${slug}`}>
-          <h3 className="font-serif text-[clamp(1.15rem,1.6vw,1.5rem)] font-light text-ink leading-none group-hover:italic transition-all duration-300">
+          <h3 className="font-serif text-[clamp(1.15rem,1.6vw,1.5rem)] font-light text-ink leading-none transition-all duration-300">
             {name}
           </h3>
         </Link>

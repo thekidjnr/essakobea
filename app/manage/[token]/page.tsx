@@ -225,7 +225,7 @@ export default function ManageBookingPage({ params, searchParams }: {
       <div className="max-w-[480px] w-full text-center">
         <p className={`${label} mb-6`}>Appointment Cancelled</p>
         <h1 className="font-serif text-[clamp(2rem,5vw,4rem)] font-light text-ink leading-none mb-6">
-          Cancelled<span className="italic">.</span>
+          Cancelled<span>.</span>
         </h1>
         <p className="font-sans text-[13px] text-ink/50 font-light leading-relaxed mb-10 max-w-xs mx-auto">
           {view === "cancelled"
@@ -257,7 +257,7 @@ export default function ManageBookingPage({ params, searchParams }: {
       <div className="max-w-[480px] w-full">
         <p className={`${label} mb-6 text-center`}>Appointment Moved</p>
         <h1 className="font-serif text-[clamp(2rem,5vw,4rem)] font-light text-ink leading-none mb-6 text-center">
-          You&apos;re all <span className="italic">set.</span>
+          You&apos;re all <span>set.</span>
         </h1>
         <p className="font-sans text-[13px] text-ink/50 font-light leading-relaxed mb-10 max-w-xs mx-auto text-center">
           Your appointment has been moved. We&apos;ve sent the new details to your phone and email.
@@ -285,7 +285,7 @@ export default function ManageBookingPage({ params, searchParams }: {
           </button>
           <p className={`${label} mb-2`}>Reschedule</p>
           <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-4">
-            Pick a new <span className="italic">time.</span>
+            Pick a new <span>time.</span>
           </h1>
           <p className="font-sans text-[13px] text-ink/50 leading-relaxed mb-10">
             Currently {shortDate(booking.booking_date)}, {booking.time_slot}
@@ -362,7 +362,7 @@ export default function ManageBookingPage({ params, searchParams }: {
         <div className="max-w-[480px] w-full">
           <p className={`${label} mb-2`}>Cancel Appointment</p>
           <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-8">
-            Are you <span className="italic">sure?</span>
+            Are you <span>sure?</span>
           </h1>
 
           <div className="mb-8"><Summary rows={summaryRows} /></div>
@@ -438,7 +438,7 @@ export default function ManageBookingPage({ params, searchParams }: {
       <div className="max-w-[480px] w-full">
         <p className={`${label} mb-2`}>Your Booking</p>
         <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-8">
-          Hi, <span className="italic">{booking.client_name.trim().split(/\s+/)[0]}.</span>
+          Hi, <span>{booking.client_name.trim().split(/\s+/)[0]}.</span>
         </h1>
 
         <div className="mb-8"><Summary rows={summaryRows} /></div>

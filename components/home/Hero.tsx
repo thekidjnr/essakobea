@@ -40,11 +40,11 @@ export default function Hero() {
         {/* Headline */}
         <h1 className="fade-up fade-up-delay-2 font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-paper font-light">
           Welcome to{" "}
-          <span className="italic">Essakobea</span>
+          <span>Essakobea</span>
         </h1>
 
         {/* Subtext */}
-        <p className="fade-up fade-up-delay-3 font-serif italic font-normal text-[1.25rem] md:text-[1.6rem] text-paper mt-6 [text-shadow:0_2px_16px_rgba(0,0,0,0.6)]">
+        <p className="fade-up fade-up-delay-3 font-serif font-normal text-[1.25rem] md:text-[1.6rem] text-paper mt-6 [text-shadow:0_2px_16px_rgba(0,0,0,0.6)]">
           Ready to become an Esk Babe?
         </p>
 

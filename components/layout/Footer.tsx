@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="relative h-4 w-[150px] mb-4">
             <Image src={logo.light} alt="Essakobea" fill unoptimized className="object-contain object-left" />
           </div>
-          <p className="font-serif text-[1.5rem] font-light text-paper/85 leading-snug italic">
+          <p className="font-serif text-[1.5rem] font-light text-paper/85 leading-snug">
             Premium Beauty,<br />Elevated.
           </p>
         </div>

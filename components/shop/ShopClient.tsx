@@ -120,7 +120,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
 
         {filtered.length === 0 && (
           <div className="py-32 text-center">
-            <p className="font-serif text-[1.5rem] font-light text-ink/30 italic">
+            <p className="font-serif text-[1.5rem] font-light text-ink/30">
               Nothing here yet.
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
                 Need help choosing?
               </p>
               <h3 className="font-serif text-[clamp(2rem,4vw,4rem)] font-light text-paper leading-none">
-                Book a <span className="italic">consultation.</span>
+                Book a <span>consultation.</span>
               </h3>
             </div>
             <p className="font-sans text-[13px] text-paper/40 font-light max-w-xs leading-relaxed">
@@ -216,7 +216,7 @@ function ProductCard({
               {product.length && ` · ${product.length}`}
             </p>
             <Link href={`/shop/${product.id}`}>
-              <h3 className="font-serif text-[1rem] font-light text-ink leading-snug group-hover:italic transition-all duration-300">
+              <h3 className="font-serif text-[1rem] font-light text-ink leading-snug transition-all duration-300">
                 {product.name}
               </h3>
             </Link>

@@ -23,7 +23,7 @@ export default function Gateway() {
           </span>
           <h2 className="font-serif text-[clamp(2.5rem,4vw,4.5rem)] leading-none text-paper font-light mb-4">
             Book a<br />
-            <span className="italic">Service</span>
+            <span>Service</span>
           </h2>
           <p className="font-sans text-[14px] text-paper/70 font-light max-w-xs mb-8 leading-relaxed">
             Wig making, braids, installs, and more, crafted by professionals,
@@ -62,7 +62,7 @@ export default function Gateway() {
           <h2 className="font-serif text-[clamp(2.5rem,4vw,4.5rem)] leading-none text-paper font-light mb-4">
             Shop the
             <br />
-            <span className="italic">Collection</span>
+            <span>Collection</span>
           </h2>
           <p className="font-sans text-[14px] text-paper/70 font-light max-w-xs mb-8 leading-relaxed">
             Premium wigs, curated for quality. Find your perfect unit and wear

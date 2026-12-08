@@ -317,7 +317,7 @@ function BookingDetail({
         </div>
 
         {b.notes && (
-          <p className="mt-6 font-serif italic text-[19px] leading-snug text-graphite">“{b.notes}”</p>
+          <p className="mt-6 font-serif text-[19px] leading-snug text-graphite">“{b.notes}”</p>
         )}
         {b.status === "cancelled" && b.cancellation_reason && (
           <p className="mt-4 font-sans text-[13px] text-muted">Cancelled: {b.cancellation_reason}</p>
@@ -533,7 +533,7 @@ export default function AdminBookings() {
                 return (
                   <section key={day} className="mt-7 first:mt-0 md:mt-0 md:[&+&]:border-t md:[&+&]:border-line">
                     <h2 className="flex items-baseline gap-3 pb-2 md:pb-0 md:px-5 md:h-12 md:items-center md:border-b md:border-line">
-                      <span className="font-serif italic text-[22px] text-ink">{d.word}</span>
+                      <span className="font-serif text-[22px] text-ink">{d.word}</span>
                       <span className="font-sans text-[12px] text-muted">{d.date}</span>
                     </h2>
                     <ul className="divide-y divide-line border-y border-line md:border-y-0">

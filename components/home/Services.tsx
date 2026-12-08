@@ -36,7 +36,7 @@ export default async function Services() {
             What We Do
           </p>
           <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none font-light text-ink">
-            Our <span className="italic">Services</span>
+            Our <span>Services</span>
           </h2>
         </div>
       </Reveal>

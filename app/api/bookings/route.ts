@@ -175,7 +175,7 @@ export async function POST(req: Request) {
       .filter((b) => isActiveBooking(b, SLOT_HOLD_MS))
     // Home service visits keep their stylist busy but don't take a seat in the salon
     const inSalonToday = activeBookingsToday.filter((b) => b.location_type !== 'home')
-    // A stylist is free only if none of their bookings overlap this appointment
+    // A stylist is free unless they already have a client starting at this time
     const busy = (id: string) => stylistBusy(activeBookingsToday, id, slotMins, duration, dayInterval)
 
     // Salon-wide limits: physical stations at once, and bookings per day.

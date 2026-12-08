@@ -14,7 +14,7 @@ export default function BagClient() {
           Your Bag
         </p>
         <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] font-light text-ink leading-none mb-6">
-          Nothing here <span className="italic">yet.</span>
+          Nothing here <span>yet.</span>
         </h2>
         <p className="font-sans text-[14px] text-ink/60 font-light mb-10 max-w-xs leading-relaxed">
           Browse the collection and add pieces you love.
@@ -40,7 +40,7 @@ export default function BagClient() {
               Your Bag
             </p>
             <h1 className="font-serif text-[clamp(2.5rem,5vw,5rem)] font-light text-ink leading-none">
-              {count} {count === 1 ? "piece" : <><span className="italic">pieces</span></>}
+              {count} {count === 1 ? "piece" : <><span>pieces</span></>}
             </h1>
           </div>
           <button
@@ -81,7 +81,7 @@ export default function BagClient() {
                         {product.length && ` · ${product.length}`}
                       </p>
                       <Link href={`/shop/${product.id}`}>
-                        <h3 className="font-serif text-[1.2rem] font-light text-ink leading-snug hover:italic transition-all duration-300">
+                        <h3 className="font-serif text-[1.2rem] font-light text-ink leading-snug transition-all duration-300">
                           {product.name}
                         </h3>
                       </Link>

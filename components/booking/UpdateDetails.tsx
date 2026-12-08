@@ -99,7 +99,7 @@ export default function UpdateDetails({
       </button>
       <p className="font-sans text-[10px] tracking-widest2 uppercase text-ink/75 mb-2">Update Details</p>
       <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] font-light text-ink leading-none mb-4">
-        Your <span className="italic">details.</span>
+        Your <span>details.</span>
       </h1>
       <p className="font-sans text-[13px] text-ink/75 leading-relaxed mb-10">
         Change how we reach you, add a note for your stylist, or swap your photos. To change your style, message us on WhatsApp. Changes made on the day of your appointment carry an extra charge.

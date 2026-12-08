@@ -144,7 +144,7 @@ export default function AdminShopPage() {
         <div>
           <p className="font-sans text-[10px] tracking-widest2 uppercase text-ink/35 mb-1">Admin</p>
           <h1 className="font-serif text-[2.5rem] font-light text-ink leading-none">
-            Shop<span className="italic">.</span>
+            Shop<span>.</span>
           </h1>
           <p className="font-sans text-[13px] text-ink/55 mt-2">
             {loading ? "Loading…" : `${products.length} products · ${products.filter((p) => p.in_stock).length} in stock`}

@@ -28,7 +28,7 @@ export default async function Collection() {
               Top Picks
             </p>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none font-light text-ink">
-              Featured <span className="italic">Collection</span>
+              Featured <span>Collection</span>
             </h2>
           </div>
           <Link

@@ -54,7 +54,7 @@ export default async function WorksPage() {
               Portfolio
             </p>
             <h1 className="font-serif text-[clamp(3.5rem,8vw,8rem)] leading-[0.88] font-light text-ink whitespace-nowrap">
-              Our <span className="italic">Work.</span>
+              Our <span>Work.</span>
             </h1>
           </div>
         </section>

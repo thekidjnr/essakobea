@@ -51,7 +51,7 @@ function OrderSuccess() {
           Order Confirmed
         </p>
         <h1 className="font-serif text-[clamp(2.5rem,6vw,5rem)] font-light text-ink leading-none mb-6">
-          Thank you,<br /><span className="italic">{order?.client_name ?? ""}.</span>
+          Thank you,<br /><span>{order?.client_name ?? ""}.</span>
         </h1>
         <p className="font-sans text-[14px] text-ink/65 font-light leading-relaxed mb-12 max-w-sm mx-auto">
           Payment received. We&apos;ll reach out via WhatsApp to arrange{" "}

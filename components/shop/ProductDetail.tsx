@@ -188,7 +188,7 @@ export default function ProductDetail({ product, related }: { product: Product; 
           <div className="max-w-[1400px] mx-auto">
             <div className="flex items-end justify-between mb-12">
               <h2 className="font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-light text-ink">
-                You may also <span className="italic">like</span>
+                You may also <span>like</span>
               </h2>
               <Link
                 href="/shop"
@@ -212,7 +212,7 @@ export default function ProductDetail({ product, related }: { product: Product; 
                   <p className="font-sans text-[9px] tracking-widest uppercase text-ink/35 mb-1">
                     {p.categoryLabel}{p.length && ` · ${p.length}`}
                   </p>
-                  <h3 className="font-serif text-[1rem] font-light text-ink group-hover:italic transition-all duration-300">
+                  <h3 className="font-serif text-[1rem] font-light text-ink transition-all duration-300">
                     {p.name}
                   </h3>
                   <p className="font-sans text-[13px] text-ink/65 mt-0.5">{p.price}</p>

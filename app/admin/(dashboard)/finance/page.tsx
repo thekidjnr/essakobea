@@ -117,7 +117,7 @@ function rank(list: FinanceEntry[], by: (e: FinanceEntry) => string | null, limi
 function Ranking({ rows, empty }: { rows: { label: string; net: number; count: number }[]; empty: string }) {
   const top = rows[0]?.net ?? 0;
   if (rows.length === 0) {
-    return <p className="py-6 text-center font-serif italic text-[18px] text-muted">{empty}</p>;
+    return <p className="py-6 text-center font-serif text-[18px] text-muted">{empty}</p>;
   }
   return (
     <ul className="flex flex-col gap-4">

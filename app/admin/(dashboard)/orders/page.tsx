@@ -56,7 +56,7 @@ export default function AdminOrders() {
       <div className="mb-8 fade-up">
         <p className="font-sans text-[10px] tracking-widest2 uppercase text-ink/35 mb-1">Admin</p>
         <h1 className="font-serif text-[2.5rem] font-light text-ink leading-none">
-          Orders<span className="italic">.</span>
+          Orders<span>.</span>
         </h1>
       </div>
 

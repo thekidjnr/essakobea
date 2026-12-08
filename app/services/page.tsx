@@ -46,7 +46,7 @@ export default async function ServicesPage() {
       <section className="pt-28 pb-16 md:pt-48 md:pb-20 px-6 md:px-16 max-w-[1400px] mx-auto">
         <Reveal>
           <h1 className="font-serif text-[clamp(3.5rem,8vw,8rem)] leading-[0.88] font-light text-ink">
-            Our <span className="italic">Services.</span>
+            Our <span>Services.</span>
           </h1>
         </Reveal>
       </section>
@@ -95,7 +95,7 @@ export default async function ServicesPage() {
                             {opt.name}
                           </span>
                           {opt.note && (
-                            <span className="font-sans text-[14px] md:text-[12px] text-ink/65 italic leading-snug block mt-1">
+                            <span className="font-sans text-[14px] md:text-[12px] text-ink/65 leading-snug block mt-1">
                               {opt.note}
                             </span>
                           )}
@@ -136,7 +136,7 @@ export default async function ServicesPage() {
             </p>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none font-light text-paper">
               Not sure what<br />
-              <span className="italic">you need?</span>
+              <span>you need?</span>
             </h2>
           </div>
           <div className="flex flex-col gap-5 md:items-end">
