@@ -69,24 +69,25 @@ function span(b: ActiveBooking, fallbackMinutes: number): [number, number] | nul
 }
 
 /**
- * Does this stylist already have a client starting at this time?
+ * Is this stylist already with a client at any point in [start, start + duration)?
  *
- * Stylists work on several clients at once (with assistants), so a booking
- * does not block their whole appointment length. What limits them is their
- * daily_capacity, the salon's seats per slot (peakOccupancy), and one client
- * per start time, which the database also enforces
- * (bookings_active_stylist_slot_unique).
+ * A booking keeps its stylist busy from its start until start + its duration,
+ * so nobody (online or manual) can book them inside that window. Bookings made
+ * before durations existed fill one slot interval.
  */
 export function stylistBusy(
   bookings: ActiveBooking[],
   stylistId: string,
   start: number,
-  _duration: number,
-  _fallbackMinutes: number,
+  duration: number,
+  fallbackMinutes: number,
 ): boolean {
-  return bookings.some(
-    (b) => b.stylist_id === stylistId && slotToMinutes(b.time_slot) === start,
-  )
+  const end = start + duration
+  return bookings.some((b) => {
+    if (b.stylist_id !== stylistId) return false
+    const s = span(b, fallbackMinutes)
+    return !!s && s[0] < end && start < s[1]
+  })
 }
 
 /** Most clients in the salon at once at any point in [start, start + duration) */

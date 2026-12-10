@@ -5,7 +5,7 @@ import { minutesToSlot, slotToMinutes, todayInAccra } from '@/lib/booking-time'
 import { autoCompletePastBookings } from '@/lib/bookings-maintenance'
 import { optionDuration } from '@/lib/booking-duration'
 import { normalizePhone } from '@/lib/phone'
-import { availabilityWarnings } from '@/lib/booking-slots'
+import { availabilityWarnings, stylistIsBusy } from '@/lib/booking-slots'
 import { getServiceRules } from '@/lib/service-rules'
 import { isManualPaymentMethod } from '@/lib/manual-bookings'
 import { sendBookingConfirmedEmails } from '@/lib/payments'
@@ -124,6 +124,11 @@ export async function POST(req: Request) {
   }
   if (paid > 0 && !isManualPaymentMethod(paymentMethod)) {
     return NextResponse.json({ error: 'Choose how they paid.' }, { status: 400 })
+  }
+
+  // ── A stylist can't take two clients at once: no override ─────────────────
+  if (await stylistIsBusy({ date: bookingDate, start, duration, stylist })) {
+    return NextResponse.json({ error: `${stylist?.name} is already with a client during that time. Pick a time after they finish, or another stylist.` }, { status: 409 })
   }
 
   // ── Availability: warn, but let the salon save anyway ─────────────────────

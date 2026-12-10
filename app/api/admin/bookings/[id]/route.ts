@@ -3,7 +3,7 @@ import { adminDb } from '@/lib/supabase/admin'
 import { getAdmin, unauthorized } from '@/lib/admin-auth'
 import { normalizePhone } from '@/lib/phone'
 import { slotToMinutes } from '@/lib/booking-time'
-import { availabilityWarnings } from '@/lib/booking-slots'
+import { availabilityWarnings, stylistIsBusy } from '@/lib/booking-slots'
 import { getServiceRules } from '@/lib/service-rules'
 import { MAX_NOTES_LENGTH } from '@/lib/booking-edits'
 import type { ServiceBookingOption } from '@/lib/supabase/types'
@@ -82,6 +82,12 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   // ── A longer appointment may now overlap something ────────────────────────
   const longer = active && duration > (booking.duration_minutes ?? 0)
+  if (longer && booking.stylist_id) {
+    const { data: st } = await adminDb.from('stylists').select('id, name, daily_capacity').eq('id', booking.stylist_id).maybeSingle()
+    if (st && await stylistIsBusy({ date: booking.booking_date, start: slotToMinutes(booking.time_slot) ?? 0, duration, stylist: st, excludeId: booking.id })) {
+      return NextResponse.json({ error: `${st.name} is already with a client during that extra time. Keep the shorter length or move the other booking first.` }, { status: 409 })
+    }
+  }
   if (longer && !body.force) {
     let stylist = null
     if (booking.stylist_id) {

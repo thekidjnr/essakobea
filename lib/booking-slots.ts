@@ -86,13 +86,30 @@ function timeWarnings(day: Day, start: number, { duration, stylist, home }: Slot
     }
   }
   if (stylist && stylistBusy(active, stylist.id, start, duration, interval)) {
-    warnings.push(`${stylist.name} already has a booking at that time.`)
+    warnings.push(`${stylist.name} is already with a client at that time.`)
   }
   // Home visits don't take a seat in the salon
   if (!home && peakOccupancy(inSalon, start, duration, interval) >= (avail?.max_bookings_per_slot ?? 1)) {
     warnings.push('The salon is already full at that time.')
   }
   return warnings
+}
+
+/**
+ * A stylist can't be in two places: true when they are already with a client
+ * at any point in the appointment. Unlike the other warnings, the salon can't
+ * override this one.
+ */
+export async function stylistIsBusy({ date, start, duration, stylist, excludeId }: {
+  date: string
+  start: number
+  duration: number
+  stylist: SlotStylist | null
+  excludeId?: string
+}): Promise<boolean> {
+  if (!stylist) return false
+  const day = await loadDay(date, excludeId, stylist.id)
+  return stylistBusy(day.active, stylist.id, start, duration, day.interval)
 }
 
 /** Everything about this time that breaks the usual rules, in the salon's words */

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { adminDb } from '@/lib/supabase/admin'
 import { getAdmin, unauthorized } from '@/lib/admin-auth'
 import { minutesToSlot, slotToMinutes } from '@/lib/booking-time'
-import { availabilityWarnings, type SlotStylist } from '@/lib/booking-slots'
+import { availabilityWarnings, stylistIsBusy, type SlotStylist } from '@/lib/booking-slots'
 import { moveBooking, sendRescheduledNotices } from '@/lib/reschedule'
 
 // POST /api/admin/bookings/:id/reschedule  { date, time, stylistId?, notify, force }
@@ -39,6 +39,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   if (date === booking.booking_date && slot === booking.time_slot && !stylistChanged) {
     return NextResponse.json({ error: 'That\'s the time it\'s already booked for.' }, { status: 400 })
+  }
+
+  if (await stylistIsBusy({ date, start, duration: booking.duration_minutes ?? 60, stylist, excludeId: booking.id })) {
+    return NextResponse.json({ error: `${stylist?.name} is already with a client during that time. Pick a time after they finish, or another stylist.` }, { status: 409 })
   }
 
   if (!force) {
