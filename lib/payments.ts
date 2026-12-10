@@ -8,7 +8,7 @@
 import { adminDb } from '@/lib/supabase/admin'
 import { getResend, FROM, FROM_ADMIN } from '@/lib/resend'
 import { formatBookingDate } from '@/lib/booking-time'
-import { isPriceRange } from '@/lib/booking-fees'
+import { isDepositOption } from '@/lib/booking-fees'
 import { bookingConfirmationHtml } from '@/emails/booking-confirmation'
 import { bookingAdminAlertHtml } from '@/emails/booking-admin-alert'
 import { customizationLabel, formatReadyEstimate, getServiceRules, prepNoteFor, readyEstimate } from '@/lib/service-rules'
@@ -147,9 +147,9 @@ export async function sendBookingConfirmedEmails(booking: Row, { notifyAdmin = t
     isDeposit = booking.amount > 0 && balanceDue(booking as { source: string; amount: number; total_price: number | null }) > 0
   } else if (booking.service_id && booking.treatment) {
     const { data: svc } = await adminDb.from('services').select('booking_options').eq('slug', booking.service_id).single()
-    const options = svc?.booking_options as { name?: string; price?: string }[] | null
+    const options = svc?.booking_options as { name?: string; price?: string; price_raw?: number }[] | null
     const opt = options?.find((o) => o.name === booking.treatment)
-    if (isPriceRange(opt?.price)) isDeposit = true
+    if (isDepositOption(opt?.price, opt?.price_raw)) isDeposit = true
   }
 
   const ready = readyEstimate(booking.service_id, booking.customization_type, booking.booking_date)

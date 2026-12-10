@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import Image from "next/image";
 import { whatsAppLink } from "@/lib/phone";
 import { instagramUrl, tiktokUrl } from "@/lib/socials";
-import { isPriceRange } from "@/lib/booking-fees";
+import { isDepositOption } from "@/lib/booking-fees";
 import { cancellationPolicyText } from "@/lib/refunds";
 import { customizationLabel, getServiceRules, prepNoteFor } from "@/lib/service-rules";
 import type { DbService } from "@/lib/supabase/types";
@@ -106,7 +106,7 @@ function isDepositFor(b: Booking, services: DbService[]): boolean {
   if (b.source === "manual") return b.amount > 0 && balanceDue(b) > 0;
   const svc = serviceFor(services, b);
   const opt = svc?.booking_options.find((o) => o.name === b.treatment);
-  return isPriceRange(opt?.price);
+  return isDepositOption(opt?.price, opt?.price_raw);
 }
 
 function whatsAppUrlFor(b: Booking, services: DbService[]): string {

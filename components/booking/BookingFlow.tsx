@@ -22,6 +22,7 @@ import { SAME_DAY_CHANGE_TEXT, type ServicePolicy } from "@/lib/policies";
 import {
   bookingTotals,
   EMERGENCY_FEE,
+  isDepositOption,
   isPriceRange,
 } from "@/lib/booking-fees";
 import { BOOKING_DRAFT_KEY } from "@/lib/booking-draft";
@@ -810,7 +811,7 @@ export default function BookingFlow() {
     (o) => o.id === booking.optionId,
   );
   const baseDeposit = selectedOption?.price_raw ?? 0;
-  const isRange = isPriceRange(selectedOption?.price);
+  const isRange = isDepositOption(selectedOption?.price, selectedOption?.price_raw);
   const emailInvalid =
     booking.email.length > 0 && !EMAIL_REGEX.test(booking.email.trim());
   const phoneComplete = isPhoneComplete(booking.phone);
@@ -2130,7 +2131,7 @@ export default function BookingFlow() {
                     ? "This confirms your booking today."
                     : "Pay this in full to confirm your booking."}
                 </p> */}
-                {isRange && (
+                {isPriceRange(selectedOption?.price) && (
                   <p className="font-sans text-[13px] text-ink/75 font-medium mt-3">
                     Balance Depends on Styling
                   </p>
@@ -2455,7 +2456,10 @@ export default function BookingFlow() {
                       ◉
                     </span>
                     <p className="font-sans text-[14px] text-ink/90 leading-relaxed">
-                      This service has a price range. You pay the{" "}
+                      {isPriceRange(selectedOption?.price)
+                        ? "This service has a price range. "
+                        : ""}
+                      You pay the{" "}
                       <span className="font-semibold">deposit</span> now to
                       confirm your booking, and the remaining balance is settled
                       once your service is complete.

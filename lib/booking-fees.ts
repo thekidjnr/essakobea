@@ -30,3 +30,15 @@ export function bookingTotals(input: {
 export function isPriceRange(price: string | null | undefined): boolean {
   return !!price && /\d\s*(?:[-–—]|to)\s*(?:₵|GHS)?\s*\d/i.test(price)
 }
+
+// What the client pays online is a deposit when the price is a range, or when
+// a fixed price is more than the amount charged online (e.g. "₵350" with a
+// ₵100 booking amount). Only a price fully paid upfront is "full price".
+export function isDepositOption(
+  price: string | null | undefined,
+  priceRaw: number | null | undefined,
+): boolean {
+  if (isPriceRange(price)) return true
+  const listed = Number((price ?? '').replace(/[^\d.]/g, ''))
+  return listed > 0 && (priceRaw ?? 0) > 0 && (priceRaw ?? 0) < listed
+}
