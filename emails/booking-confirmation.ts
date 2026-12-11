@@ -1,6 +1,6 @@
 import { cancellationPolicyText } from '@/lib/refunds'
 import { reschedulePolicyText } from '@/lib/reschedule-rules'
-import { SAME_DAY_CHANGE_TEXT, type ServicePolicy } from '@/lib/policies'
+import { LATE_ARRIVAL_TEXT, SAME_DAY_CHANGE_TEXT, type ServicePolicy } from '@/lib/policies'
 
 const escapeHtml = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -211,7 +211,7 @@ export function bookingConfirmationHtml(opts: {
                 <td style="padding:10px 0 10px 10px;border-bottom:1px solid #f8f6f3;font-size:13px;color:#55504a;font-family:'Inter',Arial,sans-serif;line-height:1.6">
                   ${opts.homeAddress != null
                     ? `<strong style="color:#1A212B;font-weight:500">Please be ready when your stylist arrives.</strong> Message us on WhatsApp if your address or directions change.`
-                    : `<strong style="color:#1A212B;font-weight:500">Please arrive 5 minutes early.</strong> Late arrivals beyond 15 minutes may result in a shortened session or rescheduling.`}
+                    : `<strong style="color:#1A212B;font-weight:500">Please arrive 5 minutes early.</strong> <strong style="color:#1A212B;font-weight:500">Late arrivals.</strong> ${LATE_ARRIVAL_TEXT}`}
                 </td>
               </tr>
               <tr>

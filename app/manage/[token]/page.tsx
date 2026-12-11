@@ -6,6 +6,7 @@ import MiniCalendar from "@/components/booking/MiniCalendar";
 import TimeSlots, { groupByPeriod } from "@/components/booking/TimeSlots";
 import { formatBookingDate } from "@/lib/booking-time";
 import { cancellationPolicyText } from "@/lib/refunds";
+import { LATE_ARRIVAL_TEXT } from "@/lib/policies";
 import { reschedulePolicyText } from "@/lib/reschedule-rules";
 import UpdateDetails, { type EditableDetails } from "@/components/booking/UpdateDetails";
 
@@ -468,6 +469,9 @@ export default function ManageBookingPage({ params, searchParams }: {
               <a href={SALON_WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-ink underline">Open WhatsApp</a>
             </>
           )}
+        </p>
+        <p className="font-sans text-[11px] text-ink/45 leading-relaxed mt-3">
+          <span className="text-ink/70">Late arrivals.</span> {LATE_ARRIVAL_TEXT}
         </p>
       </div>
     </div>

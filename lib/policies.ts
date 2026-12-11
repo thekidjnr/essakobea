@@ -10,6 +10,10 @@
 export const SAME_DAY_CHANGE_TEXT =
   'If you change your style on the day of your appointment, an extra charge will apply. Our team will confirm the new price with you before we start.'
 
+/** Late arrival rule. Shown in the booking popup, confirmation email and WhatsApp confirmation. */
+export const LATE_ARRIVAL_TEXT =
+  'Arrivals 30 minutes or more after your appointment time will attract a ₵100 late fee. If you’re more than an hour late, your appointment will be cancelled.'
+
 export interface PolicySection {
   heading?: string
   paragraphs?: string[]

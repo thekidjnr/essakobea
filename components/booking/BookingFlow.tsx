@@ -18,7 +18,7 @@ import {
   todayInAccra,
 } from "@/lib/booking-time";
 import { cancellationPolicyText } from "@/lib/refunds";
-import { SAME_DAY_CHANGE_TEXT, type ServicePolicy } from "@/lib/policies";
+import { LATE_ARRIVAL_TEXT, SAME_DAY_CHANGE_TEXT, type ServicePolicy } from "@/lib/policies";
 import {
   bookingTotals,
   EMERGENCY_FEE,
@@ -502,8 +502,8 @@ function TermsModal({
                 cancellationPolicyText(isRange ? "deposit" : "payment"),
               ],
               [
-                "Arriving late",
-                "Please arrive on time. If you arrive more than 15 minutes late, your slot may be given to the next client.",
+                "Late arrivals",
+                LATE_ARRIVAL_TEXT,
               ],
               [
                 "Hair prep",
