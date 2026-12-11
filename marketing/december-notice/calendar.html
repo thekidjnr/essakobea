@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>December Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .card { padding: 92px 70px 84px; justify-content: space-between; }
+  .sub { margin-top: 14px; font-size: 22px; font-weight: 300; }
+  .sub b { font-weight: 600; }
+  .cal { width: 100%; }
+  .dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .dow div { font-size: 14px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #8E8A86; padding-bottom: 12px; }
+  .c { position: relative; height: 100px; text-align: left; }
+  .c span { position: absolute; top: 12px; left: 14px; font-size: 24px; font-weight: 500; line-height: 1; }
+  .c small { position: absolute; left: 14px; bottom: 11px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.25; }
+  .n { background: #fafaf9; } .n span { color: #d6d3cf; font-weight: 400; }
+  .w { border: 1px solid rgba(26,33,43,.16); }
+  .s { background: #dcd8d3; }
+  .e { background: #1A212B; color: #fff; }
+  .x { border: 1px dashed rgba(26,33,43,.35); color: #8E8A86; } .x span { font-weight: 400; }
+  .key { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; text-align: left; }
+  .key div { display: flex; gap: 16px; align-items: flex-start; font-size: 19px; font-weight: 300; line-height: 1.35; }
+  .key i { flex: none; width: 26px; height: 26px; margin-top: 1px; }
+  .key b { display: block; font-weight: 600; }
+  .foot { font-size: 19px; font-weight: 300; line-height: 1.5; }
+  .logo { margin: 34px auto 0; }
+</style></head><body>
+<div id="stage">
+  <div class="g-top"></div><div class="g-bot"></div>
+  <div class="card">
+    <div class="head"><h1>December Calendar</h1>
+    <div class="sub">From 7th December, we are open <b>every day</b>.</div></div>
+    <div class="cal">
+      <div class="dow"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+      <div class="grid">
+      <div class="c"></div>
+      <div class="c n"><span>1</span></div>
+      <div class="c n"><span>2</span></div>
+      <div class="c n"><span>3</span></div>
+      <div class="c n"><span>4</span></div>
+      <div class="c n"><span>5</span></div>
+      <div class="c n"><span>6</span></div>
+      <div class="c s"><span>7</span></div>
+      <div class="c w"><span>8</span></div>
+      <div class="c w"><span>9</span></div>
+      <div class="c w"><span>10</span></div>
+      <div class="c w"><span>11</span></div>
+      <div class="c w"><span>12</span></div>
+      <div class="c s"><span>13</span></div>
+      <div class="c s"><span>14</span></div>
+      <div class="c w"><span>15</span></div>
+      <div class="c w"><span>16</span></div>
+      <div class="c w"><span>17</span></div>
+      <div class="c w"><span>18</span></div>
+      <div class="c w"><span>19</span></div>
+      <div class="c s"><span>20</span></div>
+      <div class="c s"><span>21</span></div>
+      <div class="c w"><span>22</span></div>
+      <div class="c w"><span>23</span></div>
+      <div class="c w"><span>24</span></div>
+      <div class="c w"><span>25</span></div>
+      <div class="c w"><span>26</span></div>
+      <div class="c s"><span>27</span></div>
+      <div class="c s"><span>28</span></div>
+      <div class="c w"><span>29</span></div>
+      <div class="c w"><span>30</span></div>
+      <div class="c e"><span>31</span></div>
+      <div class="c x"><span>1</span><small>Jan<br>Closed</small></div>
+      <div class="c"></div>
+      <div class="c"></div>
+      </div>
+    </div>
+    <div class="key">
+      <div><i class="n"></i><span><b>1st – 6th</b>Normal working hours</span></div>
+      <div><i class="w"></i><span><b>Tuesday – Saturday</b>9:00am – 7:30pm</span></div>
+      <div><i class="s"></i><span><b>Mondays &amp; Sundays</b>12:00pm – 7:30pm</span></div>
+      <div><i class="e"></i><span><b>31st December</b>9:00am – 5:00pm</span></div>
+    </div>
+    <div class="end"><p class="foot">Work resumes normally in January. Closed every Monday as usual,<br>until our work break on 22nd January. Thank you for choosing Essakobea.</p>
+    <img class="logo" src="assets/esk-logo.png" alt="Essakobea"></div>
+  </div>
+</div></body></html>

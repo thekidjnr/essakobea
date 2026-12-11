@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Greeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 1080 x 1350 Christmas greeting: white, Montserrat, garland top and bottom */
+  #stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: #1A212B;
+           font-family: 'Montserrat', sans-serif; text-align: center; }
+  .g-top, .g-bot { position: absolute; left: 0; right: 0; background: url(assets/garland-frame.png) no-repeat; background-size: 1080px 1080px; }
+  .g-top { top: -40px; height: 380px; background-position: center top; }
+  .g-bot { bottom: 0; height: 110px; background-position: center bottom; }
+  .body { position: absolute; top: 350px; bottom: 120px; left: 110px; right: 110px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .kicker { display: flex; align-items: center; gap: 26px; font-size: 16px; font-weight: 500; letter-spacing: .34em;
+            text-transform: uppercase; color: #6E6A66; margin-right: -.34em; }
+  .kicker::before, .kicker::after { content: ""; width: 110px; height: 1px; background: rgba(26,33,43,.22); }
+  .merry { margin-top: 64px; font-size: 34px; font-weight: 500; letter-spacing: .6em; text-transform: uppercase; margin-right: -.6em; }
+  .xmas { margin-top: 6px; font-size: 156px; font-weight: 200; letter-spacing: -.01em; line-height: 1; }
+  .ny { margin-top: 26px; font-size: 17px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: #6E6A66; margin-right: -.34em; }
+  .rule { width: 56px; height: 1px; background: #1A212B; margin: 56px 0 50px; opacity: .5; }
+  .msg { font-size: 24px; font-weight: 300; line-height: 1.55; display: flex; flex-direction: column; gap: 26px; }
+  .msg b { font-weight: 600; }
+  .logo { margin-top: 64px; width: 196px; display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="g-top"></div><div class="g-bot"></div>
+  <div class="body">
+    <div class="kicker">A Christmas to Cherish</div>
+    <div class="merry">Merry</div>
+    <div class="xmas">Christmas</div>
+    <div class="ny">&amp; a Happy New Year in Advance</div>
+    <div class="rule"></div>
+    <div class="msg">
+      <p>Thank you for trusting us with your hair this year.<br>Every appointment, every laugh in the chair and<br>every kind word has meant the world to us.</p>
+      <p>May your Christmas be full of love, rest and<br>beautiful moments with the people who matter&nbsp;most.</p>
+    </div>
+    <img class="logo" src="assets/esk-logo.png" alt="Essakobea">
+  </div>
+</div>
+</body>
+</html>

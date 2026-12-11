@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Greeting Gold</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600&family=Great+Vibes&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 1080 x 1350 Christmas greeting: white, Montserrat, garland top and bottom */
+  #stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: #1A212B;
+           font-family: 'Montserrat', sans-serif; text-align: center; }
+  .g-top, .g-bot { position: absolute; left: 0; right: 0; background: url(assets/garland-frame.png) no-repeat; background-size: 1080px 1080px; }
+  .g-top { top: -40px; height: 380px; background-position: center top; }
+  .g-bot { bottom: 0; height: 110px; background-position: center bottom; }
+  .body { position: absolute; top: 350px; bottom: 120px; left: 110px; right: 110px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .kicker { display: flex; align-items: center; gap: 26px; font-size: 16px; font-weight: 500; letter-spacing: .34em;
+            text-transform: uppercase; color: #6E6A66; margin-right: -.34em; }
+  .kicker::before, .kicker::after { content: ""; width: 110px; height: 1px; background: rgba(26,33,43,.22); }
+  .merry { margin-top: 64px; font-size: 34px; font-weight: 500; letter-spacing: .6em; text-transform: uppercase; margin-right: -.6em; }
+  .xmas { margin-top: -6px; font-family: 'Great Vibes', cursive; font-size: 200px; line-height: 1.05; padding: 0 30px;
+          background: linear-gradient(175deg, #f6dc9a 0%, #d9a64a 30%, #a8701f 52%, #e8c272 70%, #9a6418 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+          filter: drop-shadow(0 6px 6px rgba(120,80,20,.28)) drop-shadow(0 1px 0 rgba(255,240,200,.6)); }
+  .merry { margin-top: 56px; font-size: 26px; }
+  .conf { position: absolute; inset: 0; pointer-events: none; }
+  .conf i { position: absolute; display: block; border-radius: 2px;
+            background: linear-gradient(135deg, #f3d27d, #c8922f 60%, #f0cf7a); }
+  .ny { margin-top: 26px; font-size: 17px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: #6E6A66; margin-right: -.34em; }
+  .rule { width: 56px; height: 1px; background: #1A212B; margin: 56px 0 50px; opacity: .5; }
+  .msg { font-size: 24px; font-weight: 300; line-height: 1.55; display: flex; flex-direction: column; gap: 26px; }
+  .msg b { font-weight: 600; }
+  .logo { margin-top: 64px; width: 196px; display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="conf" id="conf"></div>
+  <div class="g-top"></div><div class="g-bot"></div>
+  <div class="body">
+    <div class="kicker">A Christmas to Cherish</div>
+    <div class="merry">Merry</div>
+    <div class="xmas">Christmas</div>
+    <div class="ny">&amp; a Happy New Year in Advance</div>
+    <div class="rule"></div>
+    <div class="msg">
+      <p>Thank you for trusting us with your hair this year.<br>Every appointment, every laugh in the chair and<br>every kind word has meant the world to us.</p>
+      <p>May your Christmas be full of love, rest and<br>beautiful moments with the people who matter&nbsp;most.</p>
+    </div>
+    <img class="logo" src="assets/esk-logo.png" alt="Essakobea">
+  </div>
+</div>
+<script>
+  // seeded so the confetti lands in the same place on every export
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const spots = [[60,330],[140,520],[40,760],[120,980],[220,1130],[960,330],[1010,560],[930,800],[1020,1000],[975,1140],
+                 [300,250],[780,260],[70,640],[1000,690],[200,880],[985,880],[40,1120],[1040,1210],[330,1210],[740,1215]];
+  const c = document.getElementById('conf');
+  spots.forEach(([x,y],i) => {
+    const e = document.createElement('i'), big = i % 3 === 0;
+    const w = big ? 34 + r()*22 : 12 + r()*14, h = big ? 12 + r()*6 : 6 + r()*5;
+    e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r()*180}deg);` +
+      `opacity:${.55 + r()*.4};` + (i % 4 === 1 ? 'filter:blur(2.5px);' : '');
+    c.appendChild(e);
+  });
+</script>
+</body>
+</html>

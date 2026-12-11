@@ -1,0 +1,17 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #fff; }
+/* 1080 x 1350. Garland peeks out at the top and bottom edges; a white card carries the text. */
+#stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: #1A212B;
+         font-family: 'Montserrat', sans-serif; text-align: center; }
+.g-top, .g-bot { position: absolute; left: 0; right: 0; background: url(assets/garland-frame.jpg) no-repeat; background-size: 1080px 1080px; }
+.g-top { top: 0; height: 380px; background-position: center top; }
+.g-bot { bottom: 0; height: 120px; background-position: center bottom; }
+.card { position: absolute; top: 66px; bottom: 46px; left: 46px; right: 46px; background: #fff;
+        box-shadow: 0 24px 70px rgba(26,33,43,.16), 0 2px 8px rgba(26,33,43,.06);
+        display: flex; flex-direction: column; align-items: center; padding: 84px 96px 96px; }
+.card { padding: 96px 100px 92px; }
+h1 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.copy { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 38px; width: 100%;
+        font-size: 26px; font-weight: 300; line-height: 1.42; }
+b { font-weight: 600; }
+.logo { width: 196px; display: block; }

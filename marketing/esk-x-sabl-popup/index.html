@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essakobea × Sabl.label</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A212B;
+    --stone: #8E8A86;
+    --line: rgba(26, 33, 43, 0.22);
+    --serif: 'Montserrat', 'Helvetica Neue', sans-serif;
+    --sans: 'Montserrat', 'Helvetica Neue', sans-serif;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --ease-io: cubic-bezier(.65, 0, .35, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1c1d1f; overflow: hidden; }
+  body { display: grid; place-items: center; }
+
+  /* 1080 x 1920 story canvas, scaled to fit the window */
+  #stage {
+    position: relative; width: 1080px; height: 1920px; flex: none;
+    background: #eee url(assets/background.jpg) center / cover no-repeat;
+    color: var(--ink); overflow: hidden; transform-origin: center center; font-family: var(--sans);
+  }
+  body.capture { display: block; }
+  body.capture #stage { transform: none !important; }
+
+  .abs { position: absolute; left: 0; right: 0; }
+  .center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .caps { text-transform: uppercase; letter-spacing: .32em; }
+
+  /* ---------- keyframes ---------- */
+  @keyframes rise   { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes fade   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes leave  { to { opacity: 0; transform: translateY(-16px); filter: blur(4px); } }
+  @keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes draw   { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes char   { from { opacity: 0; transform: translateY(.18em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes settle { from { transform: translateY(var(--from)); } to { transform: none; } }
+  @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes zoomOut{ from { transform: scale(1.12); } to { transform: scale(1); } }
+  @keyframes swapIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+  @keyframes rule   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ruleY  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes twinkle{ 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: var(--o, .7); transform: scale(1) rotate(45deg); } }
+  @keyframes outro  { to { opacity: 0; } }
+
+  /* ---------- Scene 1: the collaboration ---------- */
+  .s1 { top: 0; bottom: 0; justify-content: center; gap: 50px; }
+  .s1 .logo { width: 580px; animation: rise 1s var(--ease) .2s both, leave .5s var(--ease-io) 2.1s forwards; }
+  .s1 .x { width: 56px; height: 56px; animation: leave .5s var(--ease-io) 2.15s forwards; }
+  .s1 .x line { stroke: var(--stone); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .s1 .x line:nth-child(1) { animation: draw .5s var(--ease) .65s forwards; }
+  .s1 .x line:nth-child(2) { animation: draw .5s var(--ease) .82s forwards; }
+  .s1 .sabl { font-size: 60px; font-weight: 400; letter-spacing: .4em; margin-right: -.4em; text-transform: uppercase; line-height: 1; color: var(--ink); animation: rise 1s var(--ease) 1.0s both, leave .5s var(--ease-io) 2.2s forwards; }
+
+  /* ---------- Scene 2: the date ---------- */
+  .s2 { top: 0; bottom: 0; justify-content: center; animation: leave .6s var(--ease-io) 4.4s forwards; }
+  .bow { width: 150px; height: 120px; margin-bottom: 40px; }
+  .bow path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s var(--ease) both; }
+  .bow path:nth-child(1) { animation-delay: 2.45s; }
+  .bow path:nth-child(2) { animation-delay: 2.6s; }
+  .bow path:nth-child(3) { animation-delay: 2.85s; }
+  .bow path:nth-child(4) { animation-delay: 2.95s; }
+  .bow path:nth-child(5) { animation-delay: 2.75s; }
+  .mask { overflow: hidden; display: block; padding: 0 .1em .14em; }
+  .mask > span { display: block; }
+  .s2 .num { font-family: var(--serif); font-weight: 500; font-size: 210px; line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+  .details b { font-variant-numeric: lining-nums; }
+  .s2 .num > span { animation: lineUp 1s var(--ease) 2.7s both; }
+  .s2 .month { margin-top: 30px; font-size: 30px; letter-spacing: .62em; padding-left: .62em; animation: rise .9s var(--ease) 3.15s both; }
+  .s2 .hair { width: 1px; height: 80px; background: var(--line); margin-top: 44px; transform-origin: bottom; animation: ruleY .8s var(--ease) 3.35s both; }
+
+  /* ---------- Scenes 3 & 4: the flyer ---------- */
+  .topline { top: 108px; flex-direction: row; justify-content: center; gap: 26px; align-items: center; animation: rise 1s var(--ease) 7.0s both; }
+  .topline .esk { height: 19px; }
+  .topline .sb  { font-size: 27px; font-weight: 400; letter-spacing: .4em; margin-right: -.4em; text-transform: uppercase; line-height: 1; color: var(--ink); }
+  .topline .x { font-family: var(--serif); font-size: 30px; color: var(--stone); line-height: 1; }
+
+  .pill { top: 184px; animation: rise 1s var(--ease) 6.8s both; }
+  .pill span { border: 1.5px solid var(--line); border-radius: 999px; padding: 15px 38px 14px 44px; font-size: 21px; letter-spacing: .3em; }
+
+  .title { top: 270px; --from: 530px; animation: settle 1.2s var(--ease-io) 6.2s both; }
+  .title h1 { font-family: var(--serif); font-weight: 400; font-size: 178px; line-height: .9; letter-spacing: -.015em; }
+  .title h1 .l2 { font-style: italic; font-weight: 300; }
+  .title .ch { display: inline-block; white-space: pre; animation: char .8s var(--ease) both; }
+
+  /* two frameless, square-cornered photos side by side */
+  .frame { position: absolute; top: 650px; width: 404px; height: 600px; overflow: hidden; animation: unveil 1.3s var(--ease-io) both; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: zoomOut 2s var(--ease) both; }
+  .f-a { left: 128px; animation-delay: 7.2s; }
+  .f-a img { object-position: 50% 50%; animation-delay: 7.2s; }
+  .f-b { left: 548px; animation-delay: 7.4s; }
+  .f-b img { object-position: 50% 50%; animation-delay: 7.4s; }
+
+  .body { display: block; top: 1318px; padding: 0 120px; font-family: var(--serif); font-size: 50px; line-height: 1.3; color: var(--ink); animation: rise 1s var(--ease) 7.9s both; }
+  .body em { font-style: italic; }
+
+  .rule { position: absolute; left: 160px; right: 160px; top: 1548px; height: 1px; background: var(--line); transform-origin: center; animation: rule 1s var(--ease-io) 8.3s both; }
+  .details { top: 1582px; flex-direction: row; justify-content: center; }
+  .details > div { width: 380px; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: rise 1s var(--ease) both; }
+  .details > div:nth-child(1) { animation-delay: 8.5s; }
+  .details > div:nth-child(2) { animation-delay: 8.65s; border-left: 1px solid var(--line); }
+  .details small { font-size: 15px; letter-spacing: .34em; color: var(--stone); text-transform: uppercase; }
+  .details b { font-family: var(--serif); font-weight: 400; font-size: 36px; }
+
+  .closing { display: block; top: 1716px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 40px; animation: rise 1s var(--ease) 9.0s both; }
+  .closing .x { font-style: normal; color: var(--stone); margin: 0 .3em; }
+
+  /* sparkles */
+  .spark { position: absolute; width: var(--s, 22px); height: var(--s, 22px); opacity: 0; color: var(--stone);
+           animation: twinkle var(--d, 3s) ease-in-out var(--t, 0s) var(--n, infinite); }
+  .spark svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+
+
+  /* everything fades out together so the loop restarts cleanly */
+  #all { position: absolute; inset: 0; animation: outro .8s var(--ease-io) 14.2s forwards; }
+
+  @media (prefers-reduced-motion: reduce) { .spark { display: none; } }
+
+  /* ---------- 4:5 feed post (1080 x 1350), via ?format=post ---------- */
+  #stage.post { height: 1350px; }
+
+  /* pine garland photo on the right; everything sits in the white column on the left (centre x = 340) */
+  .garland { display: none; position: absolute; top: 0; right: -200px; width: 460px; height: 100%;
+             background: url(assets/garland.jpg) right center / auto 100% no-repeat; mix-blend-mode: multiply; }
+  .post .garland { display: block; }
+  #stage.post { background-image: url(assets/background-glow.jpg); } /* soft white glow for the carousel */
+  .post .abs { left: 85px; right: 375px; }
+  .post .s1 { gap: 40px; }
+  .post .s1 .logo { width: 520px; }
+  .post .s1 .sabl { font-size: 53px; }
+  .post .bow { width: 120px; height: 96px; margin-bottom: 28px; }
+  .post .s2 .num { font-size: 84px; }
+  .post .s2 .month { margin-top: 22px; font-size: 26px; }
+  .post .s2 .hair { height: 60px; margin-top: 34px; }
+
+  .post .topline { top: 156px; gap: 22px; }
+  .post .topline .esk { height: 16px; }
+  .post .topline .sb { font-size: 23px; }
+  .post .pill { top: 210px; }
+  .post .pill span { font-size: 17px; padding: 12px 30px 11px 36px; }
+  .post .title { top: 296px; --from: 330px; }
+  .post .title h1 { font-size: 70px; line-height: 1.08; letter-spacing: -.02em; }
+
+  .post .frame { top: 502px; width: 260px; height: 390px; }
+  .post .f-a { left: 125px; }
+  .post .f-b { left: 405px; }
+
+  .post .body { top: 926px; padding: 0; font-size: 21px; line-height: 1.55; }
+  .post .rule { top: 1038px; left: 155px; right: 445px; }
+  .post .details { top: 1060px; }
+  .post .details > div { width: 270px; gap: 6px; }
+  .post .details small { font-size: 13px; }
+  .post .details b { font-size: 19px; font-weight: 500; }
+  .post .closing { top: 1158px; font-size: 21px; }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="garland"></div>
+ <div id="all">
+
+  <!-- Scene 1: the collaboration -->
+  <div class="abs center s1">
+    <img class="logo" src="assets/esk-logo.png" alt="Essakobea">
+    <svg class="x" viewBox="0 0 64 64" aria-label="×"><line pathLength="1" x1="10" y1="10" x2="54" y2="54"/><line pathLength="1" x1="54" y1="10" x2="10" y2="54"/></svg>
+    <span class="sabl">Sabl.Label</span>
+  </div>
+
+  <!-- Scene 2: the date, under a hand-drawn ribbon bow -->
+  <div class="abs center s2">
+    <svg class="bow" viewBox="0 0 150 120" aria-hidden="true">
+      <path pathLength="1" d="M75 46 C 58 22, 22 10, 18 30 C 14 50, 50 56, 75 46"/>
+      <path pathLength="1" d="M75 46 C 92 22, 128 10, 132 30 C 136 50, 100 56, 75 46"/>
+      <path pathLength="1" d="M71 50 C 64 70, 52 90, 38 112"/>
+      <path pathLength="1" d="M79 50 C 86 70, 98 90, 112 112"/>
+      <path pathLength="1" d="M75 40 C 82 40, 82 52, 75 52 C 68 52, 68 40, 75 40"/>
+    </svg>
+    <div class="num mask"><span>14th – 20th</span></div>
+    <div class="month caps">December</div>
+    <div class="hair"></div>
+  </div>
+
+  <!-- Scenes 3 + 4: the flyer -->
+  <div class="abs center topline">
+    <img class="esk" src="assets/esk-logo.png" alt="Essakobea"><span class="x">×</span><span class="sb">Sabl.Label</span>
+  </div>
+  <div class="abs center pill"><span>14TH – 20TH DECEMBER</span></div>
+
+  <div class="abs center title">
+    <h1><span class="l1" data-split data-start="4.75">Holiday</span><br><span class="l2" data-split data-start="5.15">Pop-Up Shop</span></h1>
+  </div>
+
+  <div class="frame f-a"><img src="assets/hair-a.jpg" alt=""></div>
+  <div class="frame f-b"><img src="assets/hair-b.jpg" alt=""></div>
+
+  <p class="abs center body">Join us at Essakobea, a premium hair salon,<br>for a special <em>Sabl.label</em> pop-up.</p>
+
+  <div class="rule"></div>
+  <div class="abs center details">
+    <div><small>Location</small><b>Essakobea</b></div>
+    <div><small>Date</small><b>14th – 20th December</b></div>
+  </div>
+
+  <p class="abs center closing">Love, Sabl.<span class="x">×</span>Essakobea</p>
+
+  <div id="sparks"></div>
+ </div>
+</div>
+
+<script>
+  const DURATION = 15.0; // seconds per loop
+
+  // ?format=post switches to the 4:5 feed layout
+  const POST = new URLSearchParams(location.search).get('format') === 'post';
+  if (POST) document.getElementById('stage').classList.add('post');
+
+  // title letters type on with a soft stagger, like the inspo
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const start = parseFloat(el.dataset.start);
+    const text = el.textContent; el.textContent = '';
+    [...text].forEach((c, i) => {
+      const s = document.createElement('span');
+      s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (start + i * 0.04) + 's';
+      el.appendChild(s);
+    });
+  });
+
+  // ?still keeps the first photo pair, for exporting a cover image
+  if (new URLSearchParams(location.search).has('still'))
+    document.querySelectorAll('[data-swap]').forEach(f => { f.querySelectorAll('img + img').forEach(img => img.remove()); delete f.dataset.swap; });
+
+  // rotating photos. "fade" crossfades; "cut" fades the old photo out before the next one comes in
+  // (needed for the bag card, where photos blend into the card and would show through each other)
+  document.querySelectorAll('[data-swap]').forEach(frame => {
+    const times = frame.dataset.swap.split(',').map(Number);
+    const cut = frame.dataset.mode === 'cut';
+    const imgs = [...frame.querySelectorAll('img')];
+    imgs.forEach((img, i) => {
+      if (i === 0) return;
+      const parts = [`swapIn .8s var(--ease-io) ${times[i - 1] + (cut ? .3 : 0)}s both`];
+      if (cut && i < imgs.length - 1) parts.push(`outro .4s var(--ease-io) ${times[i]}s forwards`);
+      img.style.animation = parts.join(', ');
+    });
+    if (cut) imgs[0].style.animation = `zoomOut 2s var(--ease) ${getComputedStyle(frame).animationDelay} both, outro .4s var(--ease-io) ${times[0]}s forwards`;
+  });
+
+  // four-point sparkles: [x, y, size, start, duration, opacity, repeat]
+  const star = '<svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12 6.4-.6 11.4-5.6 12-12z"/></svg>';
+  const sparks = [
+    [300, 770, 22, .8, 1.6, .75, 1], [800, 1150, 16, 1.1, 1.4, .6, 1], [820, 800, 12, 1.3, 1.2, .5, 1],
+    [170, 1190, 26, 2.9, 1.6, .85, 1], [840, 1110, 18, 3.2, 1.4, .65, 1], [790, 760, 12, 3.4, 1.2, .5, 1],
+    [902, 300, 24, 5.6, 3.4, .75], [138, 470, 16, 6.0, 3.0, .6], [962, 560, 12, 6.4, 2.8, .55],
+    [70, 960, 18, 8.0, 3.6, .65], [990, 740, 14, 8.4, 3.0, .6], [250, 1760, 12, 9.4, 2.8, .55],
+  ];
+  const sw = document.getElementById('sparks');
+  sparks.forEach(([x, y, s, t, d, o, n]) => {
+    const el = document.createElement('div');
+    el.className = 'spark'; el.innerHTML = star;
+    if (POST) { y = Math.round(y * 1350 / 1920); x = Math.round(x * 640 / 1080); }
+    el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--t:${t}s;--d:${d}s;--o:${o};--n:${n || 'infinite'}`;
+    sw.appendChild(el);
+  });
+
+  // fit the canvas (1080x1920 story, or 1080x1350 post) to the window
+  const stage = document.getElementById('stage');
+  const capture = new URLSearchParams(location.search).has('capture');
+  if (capture) document.body.classList.add('capture');
+  function fit() {
+    if (capture) return;
+    const k = Math.min(innerWidth / 1080, innerHeight / stage.offsetHeight) * 0.96;
+    stage.style.transform = `scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // one clock drives every animation, so playback is exact and seekable for video export
+  let anims = [];
+  window.__seek = t => { anims.forEach(a => a.currentTime = t * 1000); };
+  window.__duration = DURATION;
+  const bg = new Image(); bg.src = 'assets/background.jpg';
+  document.fonts.ready
+    .then(() => Promise.all([bg, ...document.images].map(i => i.decode().catch(() => {}))))
+    .then(() => {
+      anims = document.getAnimations();
+      anims.forEach(a => a.pause());
+      window.__ready = true;
+      if (capture) { __seek(0); return; }
+      let t0 = performance.now();
+      stage.addEventListener('click', () => t0 = performance.now());
+      (function tick(now) {
+        __seek(((now - t0) / 1000) % DURATION);
+        requestAnimationFrame(tick);
+      })(t0);
+    });
+</script>
+</body>
+</html>

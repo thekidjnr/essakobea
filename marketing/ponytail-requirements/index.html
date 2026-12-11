@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking Requirements</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 1080 x 1350 info flyer on the ESK charcoal grey (#4A4B4E) */
+  #stage { position: relative; width: 1080px; height: 1350px; background: #4A4B4E; color: rgba(237,236,234,.82); text-align: center;
+           font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 25px; line-height: 1.45; overflow: hidden; }
+  .head { position: absolute; top: 100px; left: 0; right: 0; }
+  h1 { font-size: 30px; font-weight: 600; line-height: 1.2; color: #EDECEA; }
+  .kicker { margin-top: 14px; font-size: 15px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: rgba(237,236,234,.6); }
+  .copy { position: absolute; top: 210px; bottom: 210px; left: 130px; right: 130px;
+          display: flex; flex-direction: column; justify-content: center; gap: 38px; }
+  .intro { font-size: 24px; }
+  b { display: block; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .end { font-size: 24px; color: #EDECEA; }
+  .logo { position: absolute; bottom: 110px; left: 50%; width: 196px; transform: translateX(-50%); filter: brightness(0) invert(1); opacity: .92; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="head">
+    <h1>Booking Requirements</h1>
+    <div class="kicker">For all services</div>
+  </div>
+  <div class="copy">
+    <p><b>For Ponytail Clients</b>Come with clean hair. Your hair must be freshly washed and free of all products. Otherwise, your waiting time may&nbsp;increase.</p>
+    <p><b>Unit customisation</b>Drop off new units 24–48 hours before your&nbsp;appointment.</p>
+    <p><b>Same-day customisation</b>Same-day customisation attracts an extra fee of <span style="white-space:nowrap">GH₵100–GH₵150</span> on the original&nbsp;price.</p>
+    <p><b>Unit preparation</b>Your unit must be clean, washed and ready for&nbsp;installation.</p>
+    <p><b>Need us to prepare your unit?</b>We can handle the cleaning and preparation at an additional cost. Your service time may increase if this is done at the&nbsp;salon.</p>
+    <p><b>Not sure about anything?</b>Send clear pictures to our WhatsApp:<br><b style="display:inline;margin:0">055 720 5803</b></p>
+    <p class="end">Thank you for helping us make your<br>appointment as smooth as possible!</p>
+  </div>
+  <img class="logo" src="assets/esk-logo.png" alt="Essakobea">
+</div>
+</body>
+</html>
